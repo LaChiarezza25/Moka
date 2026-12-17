@@ -1,0 +1,26 @@
+// Moka · archivia solo contenuto cifrato nel progetto Apps Script personale.
+const HASH = 'HASH_DA_CONFIGURARE'
+function doPost(e) {
+  const reply = x => ContentService.createTextOutput(JSON.stringify(x)).setMimeType(ContentService.MimeType.JSON)
+  const data = JSON.parse(e.postData.contents)
+  if (typeof data.auth !== 'string' || Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,data.auth)) !== HASH) return reply({error:'auth'})
+  const lock=LockService.getScriptLock()
+  lock.waitLock(6000)
+  try {
+    const store=PropertiesService.getScriptProperties(), current=store.getProperty('revision')||'0'
+    if (data.put !== undefined) {
+      if(current!==data.rev)return reply({error:'retry'})
+      if(typeof data.put!=='string'||data.put.length>195000)return reply({error:'size'})
+      const rev=Utilities.getUuid(), parts=data.put.match(/.{1,7400}/g)
+      const batch={}
+      parts.forEach((v,i)=>batch[rev+'-'+i]=v)
+      batch[rev]=String(parts.length)
+      store.setProperties(batch)
+      store.setProperty('revision',rev)
+      Object.keys(store.getProperties()).filter(k=>k!=='revision'&&!k.startsWith(rev)).forEach(k=>store.deleteProperty(k))
+      return reply({ok:true})
+    }
+    const all=store.getProperties()
+    return reply({rev:current,blob:current==='0'?'':Array.from({length:Number(all[current])},(_,i)=>all[current+'-'+i]).join('')})
+  } finally {lock.releaseLock()}
+}

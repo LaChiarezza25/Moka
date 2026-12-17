@@ -1,0 +1,26 @@
+{
+  "name": "Moka · Le tue spese",
+  "short_name": "Moka",
+  "description": "Il tuo bilancio quotidiano, anche in famiglia.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "it",
+  "theme_color": "#f6f7fa",
+  "background_color": "#f6f7fa",
+  "icons": [
+    {
+      "src": "./icon192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

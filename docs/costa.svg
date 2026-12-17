@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" fill="none">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b6ceff"/><stop offset=".76" stop-color="#fce8d1"/></linearGradient>
+ <g id="casa"><path fill="#fff5ce" d="M0 0h32v39H0z"/><path fill="#ff9568" d="M32 0l11 6v33H32z"/><path fill="#233888" d="M5 6h6v9H5zm13 0h6v9h-6zM9 39V26a5 5 0 0110 0v13"/></g>
+ <g id="foglia"><path fill="#095955" d="M0 0Q-28-46-11-63C13-84 30-42 0 0"/><path stroke="#59ae75" stroke-width="3" stroke-dasharray="3 9" d="M1-9v-53M-8-20v-34M10-20v-31"/><ellipse fill="#ff7047" cy="-69" rx="6" ry="9"/></g>
+ <filter id="grain"><feTurbulence baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h640v300H0z"/>
+<circle cx="453" cy="94" r="52" fill="#ffcf39"/>
+<g fill="#fff8e4"><path d="M294 93q3-11 20-10c7-21 39-23 45-6q15-9 24 6 22 0 27 10zM489 123q2-9 23-8c8-20 30-19 38-5q15-6 28 13z"/></g>
+<path stroke="#18265c" stroke-width="3" stroke-linecap="round" d="M384 48q8 0 12 7 3-10 11-11m-49 19q5 0 9 5 3-7 8-7m146-3q9-2 14 6 0-8 9-12"/>
+<path fill="#8fa9ed" d="M0 168l133-28 53 24 43-6 62 8 56-23 39 9 27-9 31 16 114-22 82 22v66H0"/>
+<path fill="#607fe6" d="M0 160q65-23 126-3t134 13l38 8 151-12 40-12 44-7 107-38v104H0"/>
+<path fill="#3263df" d="M0 175H640V300H0z"/>
+<path fill="#699bff" d="M0 179h438l-119 8 33 4-110 9 127 4-185 20L0 212z"/>
+<path fill="#ffe89a" d="M414 177h84l-59 6 34 3-58 4 20 3-47 4 28 3-42 5 79-2-29-4 44-5-14-3 40-5-13-3 34-4z"/>
+<path d="M397 221h61m-143 24h78m-176-36h39m-128-15h54m124 2h30m-78 20h17m21 41h24m-103 6h65" stroke="#abd3ff" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(355 185)"><path fill="#fffce1" d="M0 0v-47L-27-1zm5-36L20 0H5z"/><path fill="#f95330" d="M-31 4h55L13 13h-35z"/><path fill="#18265c" d="M-25 11h41l-3 5h-35z"/></g>
+<path fill="#313ca2" d="M640 86q-60 2-84 48l-42 30-62 42-10 19-33 10 54 14 177 10z"/>
+<path fill="#f97346" d="M640 114L518 168l-42 35 1 11-32 10 60 17 135 23"/>
+<path fill="#168479" d="M495 181q-10-25 24-23-8-17 11-20 23-28 57-29l53-23v119z"/>
+<g fill="#07484d"><ellipse cx="607" cy="86" rx="8" ry="45"/><ellipse cx="622" cy="85" rx="6" ry="36"/><ellipse cx="525" cy="142" rx="5" ry="26"/></g>
+<use href="#casa" transform="translate(590 99) scale(1.3)"/><use href="#casa" x="555" y="114"/>
+<path fill="#fff1cd" d="M535 96h25v55h-25z"/><path fill="#ff7240" d="M535 96q0-12 13-21 12 10 12 21z"/><path fill="#25377f" d="M543 114v-9a5 5 0 0110 0v9z"/>
+<use href="#casa" x="565" y="148"/><use href="#casa" transform="translate(509 156) scale(.8)"/><use href="#casa" transform="translate(478 178) scale(.65)"/>
+<path fill="#ffc16b" d="M526 191l64-19-41 23-26 8 18 2-52 15z"/>
+<path fill="#193da8" d="M0 208q76-32 134 8t147 19l-26 12-102 8-153 25z"/>
+<path fill="#152961" d="M0 244q109-39 210 9t263-8l167-18v73H0"/>
+<path fill="#147264" d="M640 191q-51-55-104 22l-59 22q-30-2-44 25-41-5-61 40h268"/>
+<path fill="#073b48" d="M640 228q-69-27-123 33-49-9-98 39h221"/>
+<g transform="translate(585 300) scale(1.18)"><use href="#foglia" transform="rotate(-42)"/><use href="#foglia" transform="translate(-34 -37) rotate(-63) scale(.7)"/><use href="#foglia" transform="translate(-26 -36) rotate(7)"/><use href="#foglia" transform="translate(0 -20) rotate(25) scale(1.4)"/><use href="#foglia" transform="translate(29 -81) rotate(-8) scale(.85)"/><use href="#foglia" transform="translate(32 -65) rotate(50) scale(.78)"/></g>
+<path fill="#ffae32" d="M462 281q-32-37 5-24-2-20 12-10 14 10-17 34m38 12q-19-36 6-20 13-23 18-3 0 11-24 23"/>
+<path filter="url(#grain)" opacity=".085" d="M0 0h640v300H0z"/>
+</svg>

@@ -7,6 +7,7 @@ fs.copyFileSync('node_modules/@fontsource-variable/manrope/LICENSE','docs/Manrop
 await build({entryPoints:['src/app.jsx'],outfile:'docs/app.js',minify:true,bundle:true,external:['*.woff2','*.svg'],target:['safari16','chrome100'],legalComments:'eof'})
 const assets=fs.readdirSync('docs').filter(f=>!['sw.js','.nojekyll'].includes(f))
 const hash=createHash('sha256')
+hash.update(fs.readFileSync('src/worker.js'))
 for (const f of assets) hash.update(fs.readFileSync('docs/'+f))
 fs.writeFileSync('docs/.nojekyll','')
 fs.writeFileSync('docs/sw.js','const CACHE="moka-v1-'+hash.digest('hex').slice(0,12)+'",files='+JSON.stringify(['./',...assets])+';\n'+fs.readFileSync('src/worker.js','utf8'))

@@ -305,4 +305,4 @@ function TaxForm({tax,year:y,save,db}){
  </form>
 }
 createRoot(document.getElementById('app')).render(<App/>)
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>console.warn('Offline non disponibile'))
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{if(navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!document.querySelector('dialog[open]'))location.reload()},{once:true});reg.update().catch(()=>{})}).catch(()=>console.warn('Offline non disponibile'))

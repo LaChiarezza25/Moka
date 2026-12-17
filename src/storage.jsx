@@ -57,6 +57,7 @@ export async function exchange(p,local){
  return combined
 }
 export function CloudPanel({scope,prefs,configure,refresh,syncState,toast,close}){
+ const [source,setSource]=useState('')
  const [keys,setKeys]=useState(null),[url,setUrl]=useState(''),[invite,setInvite]=useState(''),[error,warn]=useState(''),[busy,wait]=useState(false)
  const copy=async s=>{try{await navigator.clipboard.writeText(s);toast('Copiato');warn('Copiato negli appunti.')}catch{prompt('Copia il testo',s)}}
  async function setup(){
@@ -66,7 +67,7 @@ export function CloudPanel({scope,prefs,configure,refresh,syncState,toast,close}
    localStorage.setItem(name,JSON.stringify(info))
    const hash=b64(await crypto.subtle.digest('SHA-256',bytes(info.auth)))
    const script=(await (await fetch('./cloud.txt')).text()).replace('HASH_DA_CONFIGURARE',hash)
-   setKeys(info);await copy(script)
+   setKeys(info);setSource(script);await copy(script)
   }catch{warn('Connessione non disponibile. Riprova online.')}
  }
  async function connect(){
@@ -92,6 +93,7 @@ export function CloudPanel({scope,prefs,configure,refresh,syncState,toast,close}
  <label>Ho già un codice<textarea autoComplete="off" placeholder="Incolla il codice di accesso" value={invite} onChange={e=>setInvite(e.target.value)}/></label>
  {!invite&&<details><summary>Crea un nuovo cloud</summary><p>Una sola volta, meglio dal computer. Usa un progetto diverso per ogni spazio.</p>
  <button className="soft" onClick={setup}>1. Copia lo script personale</button>
+ {source&&<label>Script da verificare<textarea readOnly value={source} onFocus={e=>e.target.select()}/></label>}
  <p>2. Apri <a href="https://script.google.com/home" target="_blank" rel="noreferrer">Google Apps Script</a>, crea un nuovo progetto, sostituisci tutto con lo script copiato e salva.</p>
  <p>3. Scegli Esegui il deployment, Nuovo deployment, App web. Esegui come te e consenti accesso a Chiunque. Lo script controlla il codice segreto. Autorizza solo il tuo progetto e copia l’URL che finisce in /exec.</p>
  <input placeholder="URL dell’app web" value={url} onChange={e=>setUrl(e.target.value)}/>
